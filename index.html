@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autoterapeutika Open · Volver a ti</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f2eb;color:#243f39;font:17px/1.6 system-ui,sans-serif}main{max-width:760px;margin:auto;padding:40px 22px}header{border-bottom:1px solid #c9c4b6;padding-bottom:24px}h1{font:48px/1.1 Georgia,serif;margin:12px 0}h2{font:26px Georgia,serif}small{color:#59665f}section{background:#fffdf9;padding:24px;margin:20px 0;border-radius:12px;border:1px solid #ded9ce}label{display:block;font-weight:600;margin:16px 0 6px}textarea{width:100%;min-height:100px;border:1px solid #aeafa7;padding:12px;border-radius:8px;font:inherit;background:#fff}button{border:0;border-radius:8px;background:#28584d;color:white;padding:13px 20px;font:inherit;cursor:pointer;margin:8px 8px 8px 0}button.secondary{background:#e5e3d8;color:#243f39}a{color:#28584d}textarea:focus,button:focus-visible{outline:3px solid #bf985c;outline-offset:3px}.tag{letter-spacing:.15em;font-size:12px;text-transform:uppercase}footer{font-size:14px;color:#59665f}
+</style>
+<main><header><span class="tag">Autoterapeutika Open · Cuaderno 01</span><h1>Volver a ti</h1><p>Un espacio para escuchar lo que sientes antes de decidir cómo actuar.</p><small>Gratuito, sin registro. Tus respuestas no se envían a ningún servidor.</small></header>
+<section><h2>1. Lo que ocurrió</h2><label for="hecho">¿Qué ha pasado?</label><textarea id="hecho" placeholder="Describe el hecho, sin interpretarlo."></textarea><label for="reaccion">¿Cómo reaccioné?</label><textarea id="reaccion"></textarea></section>
+<section><h2>2. Lo que siento</h2><label for="cuerpo">¿Qué noto en mi cuerpo?</label><textarea id="cuerpo"></textarea><label for="emocion">¿Qué emoción podría haber detrás de mi reacción?</label><textarea id="emocion"></textarea></section>
+<section><h2>3. Lo que necesito</h2><label for="necesidad">¿Qué necesitaba y no pude expresar?</label><textarea id="necesidad"></textarea><label for="paso">¿Qué pequeño paso puedo dar hoy?</label><textarea id="paso"></textarea></section>
+<button id="download">Descargar mi reflexión</button><button class="secondary" id="clear">Borrar respuestas</button><p id="status" role="status"></p><footer>Herramienta educativa de reflexión personal. No diagnostica enfermedades ni sustituye la atención profesional. <a href="https://autoterapeutika.com">Autoterapeutika</a>. Las respuestas se perderán al cerrar o recargar esta página, salvo que las descargues.</footer></main>
+<script>
+const fields=[...document.querySelectorAll('textarea')];
+document.getElementById('download').addEventListener('click',()=>{const content='Volver a ti — Autoterapeutika Open\n'+new Date().toLocaleDateString('es-ES')+'\n\n'+fields.map(f=>document.querySelector('label[for="'+f.id+'"]').textContent+'\n'+f.value).join('\n\n');const url=URL.createObjectURL(new Blob([content],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='mi-reflexion.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);document.getElementById('status').textContent='Reflexión preparada para descargar.';});
+document.getElementById('clear').addEventListener('click',()=>{if(confirm('¿Borrar todas tus respuestas?')){fields.forEach(f=>f.value='');document.getElementById('status').textContent='Respuestas borradas.';}});
+</script>
+</html>
